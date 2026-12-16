@@ -26,3 +26,9 @@ Keep platform emoji rendering. Remove the EmojiCompat startup metadata, preservi
 - API 36 TalkBack focus moved from theme to image selection with Tab. No spoken-output validation or complete screen-reader walkthrough. Added arrow-key and screen-reader alignment controls.
 - Supplemental API 36 tests in a disposable harness exercised simulated SecurityException on read and write. Thirty synthetic 12 MP to 8 MP encodes finished. PSS returned below 100 MiB after earlier growth. These tests do not cover every provider or low-memory device.
 - No public website impact for this private build. Still verify release packaging, dependency notices, reporting channel, signed candidate behavior and accessibility on physical hardware.
+
+## Adaptive launcher review · 16 December 2026
+
+The launcher now uses a violet background and separate crop artwork for standard and themed icons. The in-app header is unchanged. Android 9 and 16 debug builds displayed the rounded-square and circular masks without the legacy white inset. The Android 16 test confirmed the monochrome layer loads. Light and dark tint previews used sample colors. Physical launcher and system palette review remain pending.
+
+Offline debug and release builds, both unit suites and lint passed with five existing warnings per variant. All ten Android 16 device tests passed. The Android 9 launcher regression test passed. Existing signed artifacts predate this change. Rebuild and verify before distribution. No public website changes while the app is private.
