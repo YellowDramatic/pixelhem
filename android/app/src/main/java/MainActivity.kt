@@ -111,6 +111,7 @@ class Session: ViewModel() {
         if(result==null) message=R.string.no_fit else move(Step.Preview)
     }
     fun save(resolver:ContentResolver,uri:Uri)=task(R.string.save_error) {
+        saved=false
         val bytes=checkNotNull(result).jpg.bytes
         withContext(Dispatchers.IO){checkNotNull(resolver.openOutputStream(uri,"wt")).use{it.write(bytes)}}
         saved=true
@@ -213,6 +214,7 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                                 Text(stringResource(R.string.stats,s.spec.width,s.spec.height,kb(output.jpg.bytes.size)),color=colors.primary)
                                 if(s.saved)Text(stringResource(R.string.saved))
                                 Action(R.string.save,!s.busy){
+                                    s.saved=false
                                     try{save.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply{
                                         addCategory(Intent.CATEGORY_OPENABLE)
                                         type="image/jpeg"
