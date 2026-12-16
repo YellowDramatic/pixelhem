@@ -1,4 +1,4 @@
-// Adapted from ImageFit. See LICENSE-ImageFit.txt (Apache-2.0).
+// Adapted from ImageFit. See android/app/src/main/assets/notices/README.md.
 package org.yellowdramatic.pixelhem
 
 data class FitSpec(val width: Int, val height: Int, val minBytes: Int, val maxBytes: Int) {
