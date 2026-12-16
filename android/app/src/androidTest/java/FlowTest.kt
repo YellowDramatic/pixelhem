@@ -22,8 +22,14 @@ class FlowTest {
                     if(node==null)return false
                     return node.text?.toString()==text || (0 until node.childCount).any { matches(node.getChild(it)) }
                 }
-                while (!matches(ui.rootInActiveWindow)) {
+                while (true) {
+                    // Compose may reuse node IDs between screens. Query a fresh tree.
+                    if (android.os.Build.VERSION.SDK_INT >= 34) ui.clearCache()
+                    if (matches(ui.rootInActiveWindow)) break
                     if(SystemClock.uptimeMillis()>until) {
+                        if(InstrumentationRegistry.getArguments().getString("captures")=="true"){
+                            inst.targetContext.openFileOutput(name+".png",0).use { ui.takeScreenshot().compress(Bitmap.CompressFormat.PNG,100,it) }
+                        }
                         fail("Missing screen "+name+" in "+ui.rootInActiveWindow?.packageName)
                     }
                     SystemClock.sleep(100)

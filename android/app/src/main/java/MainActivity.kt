@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.input.KeyboardType
@@ -143,6 +145,9 @@ private fun PixelHem(s:Session,window:android.view.Window) {
     BackHandler(s.busy||s.step!=Step.Home) {
         if(!s.busy)s.move(Step.entries[s.step.ordinal-1])
     }
+    val density = LocalDensity.current
+    val widthDp = (LocalWindowInfo.current.containerSize.width / density.density).toInt()
+    val compact = stackControls(widthDp, density.fontScale)
     MaterialTheme(colorScheme=colors) {
         Scaffold { padding ->
             Column(Modifier.padding(padding).fillMaxWidth().verticalScroll(key(s.step){ rememberScrollState() })
@@ -152,8 +157,9 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                         Image(painterResource(R.drawable.ic_launcher),null,Modifier.size(44.dp))
                         Text(stringResource(R.string.app_name),Modifier.weight(1f).padding(8.dp),
                             fontFamily=heading,fontWeight=FontWeight.ExtraBold,style=MaterialTheme.typography.titleLarge)
-                        TextButton({s.dark=!dark}){Text(stringResource(if(dark)R.string.light else R.string.dark))}
+                        if (!compact) ThemeToggle(s, dark)
                     }
+                    if (compact) ThemeToggle(s, dark)
                     key(s.step) {
                         Text(stringResource(when(s.step){
                             Step.Home->R.string.home
@@ -179,10 +185,11 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                             Step.Limits->{
                                 Image(checkNotNull(s.photo).asImageBitmap(),null,Modifier.height(94.dp))
                                 val labels=listOf(R.string.width,R.string.height,R.string.minimum,R.string.maximum)
-                                labels.chunked(2).forEachIndexed { row,pair ->
+                                val columns = if (compact) 1 else 2
+                                labels.chunked(columns).forEachIndexed { row,pair ->
                                     Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
                                         pair.forEachIndexed { col,label ->
-                                            val i=row*2+col
+                                            val i=row*columns+col
                                             OutlinedTextField(s.fields[i],{if(it.length<=10){s.fields[i]=it;s.message=0}},
                                                 Modifier.weight(1f),enabled=!s.busy,label={Text(stringResource(label))},
                                                 singleLine=true,shape=RoundedCornerShape(16.dp),
@@ -195,7 +202,7 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                                 TextButton({s.move(Step.Home)},enabled=!s.busy){Text(stringResource(R.string.change))}
                             }
                             Step.Crop->{
-                                Editor(s)
+                                Editor(s, compact)
                                 Action(R.string.preview,!s.busy){s.preview()}
                                 TextButton({s.move(Step.Limits)},enabled=!s.busy){Text(stringResource(R.string.edit))}
                             }
@@ -213,7 +220,7 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                                         putExtra(Intent.EXTRA_LOCAL_ONLY,true)
                                     })}catch(_:android.content.ActivityNotFoundException){s.message=R.string.save_error}
                                 }
-                                Row{
+                                ActionGroup(compact) {
                                     TextButton({s.move(Step.Crop)},enabled=!s.busy){Text(stringResource(R.string.editor))}
                                     TextButton({s.move(Step.Home)},enabled=!s.busy){Text(stringResource(R.string.again))}
                                 }
@@ -234,7 +241,7 @@ private fun PixelHem(s:Session,window:android.view.Window) {
     }
 }
 
-@Composable private fun Editor(s:Session) {
+@Composable private fun Editor(s:Session, compact:Boolean) {
     val image=checkNotNull(s.photo)
     val spec=s.spec
     Text(stringResource(R.string.target,spec.width,spec.height,kb(spec.minBytes),kb(spec.maxBytes)))
@@ -256,10 +263,27 @@ private fun PixelHem(s:Session,window:android.view.Window) {
             Text(stringResource(R.string.drag))
             Text(stringResource(R.string.zoom,s.crop.zoom))
             Slider(s.crop.zoom,{s.adjust(s.crop.copy(zoom=it))},enabled=!s.busy,valueRange=1f..3f)
-            Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
+            ActionGroup(compact) {
                 OutlinedButton({s.adjust(s.crop.rotated())},enabled=!s.busy){Text(stringResource(R.string.rotate))}
                 OutlinedButton({s.adjust(Crop())},enabled=!s.busy){Text(stringResource(R.string.reset))}
             }
         }
+    }
+}
+
+
+internal fun stackControls(widthDp: Int, fontScale: Float): Boolean =
+    widthDp < 350 || widthDp - 36 < 300 * fontScale
+
+@Composable
+private fun ActionGroup(compact: Boolean, content: @Composable () -> Unit) {
+    if (compact) Column { content() }
+    else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { content() }
+}
+
+@Composable
+private fun ThemeToggle(session: Session, dark: Boolean) {
+    TextButton(onClick = { session.dark = !dark }) {
+        Text(stringResource(if (dark) R.string.light else R.string.dark))
     }
 }
