@@ -13,7 +13,13 @@ import org.junit.runner.RunWith
 class JpegDeviceTest {
     @Test fun exportsAnActualJpegAtExactDimensionsWithinTheBounds() {
         val source = Bitmap.createBitmap(160, 80, Bitmap.Config.ARGB_8888)
-        source.eraseColor(Color.GREEN)
+        // A solid color can compress below the minimum at every quality on API 28.
+        // Use a repeatable gradient that exercises both JPEG size bounds.
+        for (y in 0 until source.height) {
+            for (x in 0 until source.width) {
+                source.setPixel(x, y, Color.rgb(x, y * 3, (x * 7 + y * 5) % 256))
+            }
+        }
         try {
             val result = checkNotNull(encodeBitmap(source, FitSpec(200, 230, 1000, 10000)))
             assertTrue(result.bytes.size in 1000..10000)

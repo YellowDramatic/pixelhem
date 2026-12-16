@@ -22,6 +22,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalDensity
@@ -246,10 +256,36 @@ private fun PixelHem(s:Session,window:android.view.Window) {
 @Composable private fun Editor(s:Session, compact:Boolean) {
     val image=checkNotNull(s.photo)
     val spec=s.spec
+    val label = stringResource(R.string.crop_area)
+    val position = stringResource(R.string.position, s.crop.x * 100, s.crop.y * 100)
+    val directions = listOf(
+        Triple(Key.DirectionLeft, stringResource(R.string.move_left), -0.05f to 0f),
+        Triple(Key.DirectionRight, stringResource(R.string.move_right), 0.05f to 0f),
+        Triple(Key.DirectionUp, stringResource(R.string.move_up), 0f to -0.05f),
+        Triple(Key.DirectionDown, stringResource(R.string.move_down), 0f to 0.05f)
+    )
+    fun moveImage(delta: Pair<Float, Float>): Boolean {
+        if (s.busy) return false
+        val old = s.crop
+        s.adjust(old.copy(x = old.x + delta.first, y = old.y + delta.second))
+        return old != s.crop
+    }
     Text(stringResource(R.string.target,spec.width,spec.height,kb(spec.minBytes),kb(spec.maxBytes)))
     Surface(shape=RoundedCornerShape(22.dp)){
         Column(Modifier.padding(14.dp),horizontalAlignment=Alignment.CenterHorizontally){
             Canvas(Modifier.heightIn(max=320.dp).aspectRatio(spec.width.toFloat()/spec.height)
+                .semantics {
+                    contentDescription = label
+                    stateDescription = position
+                    if (!s.busy) customActions = directions.map { (_, name, delta) ->
+                        CustomAccessibilityAction(name) { moveImage(delta) }
+                    }
+                }
+                .onKeyEvent { event ->
+                    val direction = directions.firstOrNull { it.first == event.key }
+                    direction != null && event.type == KeyEventType.KeyDown && moveImage(direction.third)
+                }
+                .focusable(enabled = !s.busy)
                 .clipToBounds().pointerInput(s.busy){
                     if(!s.busy)detectTransformGestures { _,pan,zoom,_ ->
                         val c=s.crop
@@ -264,7 +300,8 @@ private fun PixelHem(s:Session,window:android.view.Window) {
             }
             Text(stringResource(R.string.drag))
             Text(stringResource(R.string.zoom,s.crop.zoom))
-            Slider(s.crop.zoom,{s.adjust(s.crop.copy(zoom=it))},enabled=!s.busy,valueRange=1f..3f)
+            val zoomLabel = stringResource(R.string.zoom, s.crop.zoom)
+            Slider(s.crop.zoom,{s.adjust(s.crop.copy(zoom=it))},modifier=Modifier.semantics { contentDescription = zoomLabel },enabled=!s.busy,valueRange=1f..3f)
             ActionGroup(compact) {
                 OutlinedButton({s.adjust(s.crop.rotated())},enabled=!s.busy){Text(stringResource(R.string.rotate))}
                 OutlinedButton({s.adjust(Crop())},enabled=!s.busy){Text(stringResource(R.string.reset))}

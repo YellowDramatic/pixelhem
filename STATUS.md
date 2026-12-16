@@ -14,3 +14,15 @@ Android 0.1.0 debug QA on Pixel 8a API 36. Private development only. No public w
 ## Remaining evidence
 
 Check Android 9 compatibility, TalkBack and non-gesture positioning, provider denial and failed writes, memory pressure, network activity with connectivity available, license notices, reporting channel and the actual release package before publishing. No release signing or publication authorized.
+
+## Phase 7.6 follow-up · base 3bd1e84
+
+On a connected API 36 emulator, UID counters were empty at install, startup, idle and after isolated permission, JPEG, import and recovery tests. The first UI flow coincided with 3,042,348 received and 35,695 sent bytes. The next run added none. Disabling only automatic EmojiCompat initialization in a disposable build yielded no UID counters. Reinstalling the original build on that emulator reproduced 3,041,283 received and 22,566 sent bytes. This comparison implicates the initializer. No payload or destination was identified.
+
+Keep platform emoji rendering. Remove the EmojiCompat startup metadata, preserving lifecycle and profile initialization. Declare already resolved startup-runtime 1.1.1 directly for the manifest reference. Verified the merged release manifest and absence of UID traffic during the patched connected emulator tests. No new permissions. Check again on the signed candidate before release.
+
+- Offline debug and unsigned release builds passed with 10 unit tests and no lint errors. Both API 28 and 36 emulators passed nine device tests including an accessibility move action. A system UI stall interrupted the initial API 36 run. The rerun passed after clearing the dialog.
+- On Android 9 the solid green test image produced no JPEG inside the requested range. A gradient passed with the same 1,000–10,000 byte limits. Production encoding is unchanged.
+- API 36 TalkBack focus moved from theme to image selection with Tab. No spoken-output validation or complete screen-reader walkthrough. Added arrow-key and screen-reader alignment controls.
+- Supplemental API 36 tests in a disposable harness exercised simulated SecurityException on read and write. Thirty synthetic 12 MP to 8 MP encodes finished. PSS returned below 100 MiB after earlier growth. These tests do not cover every provider or low-memory device.
+- No public website impact for this private build. Still verify release packaging, dependency notices, reporting channel, signed candidate behavior and accessibility on physical hardware.

@@ -64,6 +64,24 @@ class FlowTest {
                 s.adjust(Crop(1,1.1f,.02f,0f))
             }
             screen("crop",R.string.editor)
+            val automation = inst.uiAutomation
+            val actionName = inst.targetContext.getString(R.string.move_left)
+            fun moveLeft(node: android.view.accessibility.AccessibilityNodeInfo?): Boolean {
+                if (node == null) return false
+                val action = node.actionList.firstOrNull { it.label?.toString() == actionName }
+                if (action != null) return node.performAction(action.id)
+                return (0 until node.childCount).any { moveLeft(node.getChild(it)) }
+            }
+            val deadline = SystemClock.uptimeMillis() + 5000
+            while (!moveLeft(automation.rootInActiveWindow)) {
+                if (SystemClock.uptimeMillis() > deadline) fail("Missing move-left accessibility action")
+                if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
+                SystemClock.sleep(100)
+            }
+            inst.waitForIdleSync()
+            scenario.onActivity {
+                assertTrue(ViewModelProvider(it)[Session::class.java].crop.x < 0f)
+            }
             scenario.onActivity {ViewModelProvider(it)[Session::class.java].preview()}
             screen("preview",R.string.check)
             scenario.onActivity {
