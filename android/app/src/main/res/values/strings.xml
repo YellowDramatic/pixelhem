@@ -1,0 +1,35 @@
+<resources>
+<string name="app_name">PixelHem</string>
+<string name="home">Make it fit.</string>
+<string name="description">Resize a photo or signature to match the exact limits on your form.</string>
+<string name="choose">Choose image</string>
+<string name="local">Processed on this device · No uploads</string>
+<string name="limits">Set the limits</string>
+<string name="width">Width (px)</string>
+<string name="height">Height (px)</string>
+<string name="minimum">Min KB (optional)</string>
+<string name="maximum">Maximum KB</string>
+<string name="units">1 KB = 1,000 bytes</string>
+<string name="change">Change image</string>
+<string name="editor">Adjust crop</string>
+<string name="edit">Edit limits</string>
+<string name="preview">Preview JPG</string>
+<string name="check">Within your limits</string>
+<string name="target">%1$d × %2$d px · %3$s–%4$s KB</string>
+<string name="stats">%1$d × %2$d px · %3$s KB · JPG</string>
+<string name="drag">Drag to position or pinch to zoom</string>
+<string name="zoom">Zoom %1$.2f×</string>
+<string name="rotate">Rotate 90°</string>
+<string name="reset">Reset</string>
+<string name="save">Save JPG</string>
+<string name="saved">JPG saved. Your original is unchanged.</string>
+<string name="again">Start over</string>
+<string name="light">Light</string>
+<string name="dark">Dark</string>
+<string name="invalid">Use 1–4,096 pixels per side, up to 8 megapixels. Set a maximum of 0.001–20,000 KB at or above the minimum.</string>
+<string name="read_error">Cannot read this image. Choose a different local file.</string>
+<string name="encode_error">Could not create this JPG. Try smaller dimensions.</string>
+<string name="memory">Image too large for this device. Try a smaller image.</string>
+<string name="save_error">Could not save. Try a different local folder.</string>
+<string name="no_fit">No JPG fits these limits. Edit the KB range or dimensions.</string>
+</resources>

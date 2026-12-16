@@ -1,0 +1,10 @@
+{
+  "id": "pixelhem",
+  "name": "PixelHem",
+  "platforms": [
+    "android"
+  ],
+  "proposed_ids": {
+    "android": "org.yellowdramatic.pixelhem"
+  }
+}

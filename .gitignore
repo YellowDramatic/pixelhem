@@ -1,0 +1,14 @@
+.DS_Store
+.env*
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.kdbx
+local.properties
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
