@@ -26,7 +26,21 @@
 <string name="again">Start over</string>
 <string name="light">Light</string>
 <string name="dark">Dark</string>
-<string name="invalid">Use 1–4,096 pixels per side, up to 8 megapixels. Set a maximum of 0.001–20,000 KB at or above the minimum.</string>
+<string name="width_error">Enter a width from 1 to 4,096 pixels.</string>
+<string name="height_error">Enter a height from 1 to 4,096 pixels.</string>
+<string name="area_error">Reduce width or height to stay within 8 megapixels.</string>
+<string name="min_error">Leave blank or enter 0–20,000 KB with up to 3 decimal places.</string>
+<string name="max_error">Enter 0.001–20,000 KB with up to 3 decimal places.</string>
+<string name="range_error">Minimum size must be %1$s KB or less.</string>
+<string name="about">About &amp; Privacy</string>
+<string name="privacy_title">Privacy policy</string>
+<string name="back_label">Back</string>
+<string name="about_version">PixelHem %1$s · YellowDramatic</string>
+<string name="license_title">Open-source licenses</string>
+<string name="project_license">PixelHem · GPL-3.0-or-later</string>
+<string name="component_license">ImageFit and libraries · Apache 2.0</string>
+<string name="font_license">DM Sans · SIL OFL 1.1</string>
+<string name="license_error">This license could not be opened.</string>
 <string name="read_error">Cannot read this image. Choose a different local file.</string>
 <string name="encode_error">Could not create this JPG. Try smaller dimensions.</string>
 <string name="memory">Image too large for this device. Try a smaller image.</string>
@@ -38,4 +52,14 @@
 <string name="move_right">Move image right</string>
 <string name="move_up">Move image up</string>
 <string name="move_down">Move image down</string>
+<string name="policy_editing_title">Your images</string>
+<string name="policy_editing">PixelHem reads the image you choose in the Android file picker. It resizes the image on your device. YellowDramatic receives no images or usage data from the app. No accounts, ads, analytics or tracking.</string>
+<string name="policy_storage_title">Storage and deletion</string>
+<string name="policy_storage">The app keeps your image and preview in memory. Choose Start over after preview to discard them. Saving creates a new JPG without copying the original EXIF tags. Details visible in the image can remain.</string>
+<string name="policy_files_title">Your files</string>
+<string name="policy_files">The original and saved copies remain under your control after uninstalling. Delete them in your file manager. Your chosen folder or file provider may sync or back up files separately.</string>
+<string name="policy_contact_title">Contact YellowDramatic</string>
+<string name="policy_contact">For help, email support@yellowdramatic.org. For privacy questions or to request deletion of correspondence, email privacy@yellowdramatic.org.</string>
+<string name="policy_email_title">Email privacy</string>
+<string name="policy_email">If you email us, we use your email address, message and any attachments to respond to your request. Our email service providers process this correspondence. Please do not send personal photos, signatures or credentials.</string>
 </resources>

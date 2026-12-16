@@ -17,6 +17,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -65,10 +71,12 @@ class Session: ViewModel() {
     var crop by mutableStateOf(Crop())
     var busy by mutableStateOf(false)
     var message by mutableIntStateOf(0)
+    var issue by mutableStateOf<LimitIssue?>(null)
     var saved by mutableStateOf(false)
     var dark by mutableStateOf<Boolean?>(null)
 
     fun move(to:Step) {
+        issue=null
         step=to
         message=0
         saved=false
@@ -86,7 +94,7 @@ class Session: ViewModel() {
             if(next.width!=spec.width || next.height!=spec.height) crop=Crop()
             spec=next
             move(Step.Crop)
-        } catch (_:IllegalArgumentException) { message=R.string.invalid }
+        } catch (e: InvalidLimit) { issue=e.issue }
     }
     private fun task(error:Int,block:suspend ()->Unit) {
         if(busy)return
@@ -160,6 +168,11 @@ private fun PixelHem(s:Session,window:android.view.Window) {
     val widthDp = (LocalWindowInfo.current.containerSize.width / density.density).toInt()
     val compact = stackControls(widthDp, density.fontScale)
     MaterialTheme(colorScheme=colors) {
+        var about by rememberSaveable { mutableStateOf(false) }
+        if (about) {
+            About { about = false }
+            return@MaterialTheme
+        }
         Scaffold { padding ->
             Column(Modifier.padding(padding).fillMaxWidth().verticalScroll(key(s.step){ rememberScrollState() })
                 .padding(18.dp),horizontalAlignment=Alignment.CenterHorizontally) {
@@ -179,7 +192,7 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                             Step.Preview->R.string.check
                         }),fontFamily=heading,fontWeight=FontWeight.ExtraBold,style=MaterialTheme.typography.headlineMedium)
                         if(s.busy)LinearProgressIndicator(Modifier.fillMaxWidth())
-                        if(s.message!=0)Text(stringResource(s.message),color=colors.error)
+                        if(s.message!=0)Text(stringResource(s.message), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color=colors.error)
                         when(s.step){
                             Step.Home->{
                                 Image(painterResource(R.drawable.art),null,Modifier.fillMaxWidth().aspectRatio(1.7f))
@@ -192,17 +205,39 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                                     })}catch(_:android.content.ActivityNotFoundException){s.message=R.string.read_error}
                                 }
                                 Text(stringResource(R.string.local))
+                                TextButton(onClick = { about = true }, enabled = !s.busy) {
+                                    Text(stringResource(R.string.about))
+                                }
                             }
                             Step.Limits->{
                                 Image(checkNotNull(s.photo).asImageBitmap(),null,Modifier.height(94.dp))
                                 val labels=listOf(R.string.width,R.string.height,R.string.minimum,R.string.maximum)
+                                val focus = remember { List(4) { FocusRequester() } }
+                                val problem = s.issue
+                                LaunchedEffect(problem) { problem?.let { focus[it.field].requestFocus() } }
                                 val columns = if (compact) 1 else 2
                                 labels.chunked(columns).forEachIndexed { row,pair ->
                                     Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
                                         pair.forEachIndexed { col,label ->
                                             val i=row*columns+col
-                                            OutlinedTextField(s.fields[i],{if(it.length<=10){s.fields[i]=it;s.message=0}},
-                                                Modifier.weight(1f),enabled=!s.busy,label={Text(stringResource(label))},
+                                            val hint = problem?.takeIf { it.field == i }?.let {
+                                                limitHint(it, s.fields[3])
+                                            }
+                                            OutlinedTextField(s.fields[i], {
+                                                if (it.length <= 10) {
+                                                    s.fields[i] = it
+                                                    s.message = 0
+                                                    if (problem?.field == i ||
+                                                        (problem == LimitIssue.RANGE && i == 3) ||
+                                                        (problem == LimitIssue.AREA && i == 0)) s.issue = null
+                                                }
+                                            }, Modifier.weight(1f).focusRequester(focus[i]).semantics {
+                                                if (hint != null) error(hint)
+                                            }, enabled = !s.busy, label = { Text(stringResource(label)) },
+                                                isError = hint != null,
+                                                supportingText = if (hint == null) null else {
+                                                    { Text(hint, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                                                },
                                                 singleLine=true,shape=RoundedCornerShape(16.dp),
                                                 keyboardOptions=KeyboardOptions(keyboardType=if(i<2)KeyboardType.Number else KeyboardType.Decimal))
                                         }
@@ -222,7 +257,7 @@ private fun PixelHem(s:Session,window:android.view.Window) {
                                 Image(output.preview.asImageBitmap(),stringResource(R.string.preview),
                                     Modifier.fillMaxWidth().height(300.dp))
                                 Text(stringResource(R.string.stats,s.spec.width,s.spec.height,kb(output.jpg.bytes.size)),color=colors.primary)
-                                if(s.saved)Text(stringResource(R.string.saved))
+                                if(s.saved)Text(stringResource(R.string.saved), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                                 Action(R.string.save,!s.busy){
                                     s.saved=false
                                     try{save.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply{
