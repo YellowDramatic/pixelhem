@@ -32,4 +32,10 @@
 <string name="memory">Image too large for this device. Try a smaller image.</string>
 <string name="save_error">Could not save. Try a different local folder.</string>
 <string name="no_fit">No JPG fits these limits. Edit the KB range or dimensions.</string>
+<string name="crop_area">Image in crop frame</string>
+<string name="position">Horizontal offset %1$.0f%%, vertical offset %2$.0f%%</string>
+<string name="move_left">Move image left</string>
+<string name="move_right">Move image right</string>
+<string name="move_up">Move image up</string>
+<string name="move_down">Move image down</string>
 </resources>
