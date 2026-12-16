@@ -1,7 +1,23 @@
-# PixelHem Android privacy · development draft
+# PixelHem privacy policy
 
-Images, adjustments and previews stay in memory. Start over to discard the active image. PixelHem has no account, history database, analytics, advertising or network feature. App backups are disabled.
+YellowDramatic · Android 0.1.0 · Pre-release draft
 
-Android’s picker is asked for local documents only. Cancelling leaves the app available to retry. PixelHem requests no broad media access. Save writes a newly encoded JPEG to the chosen destination without copying source metadata. Manage or delete exports using Files. Exported documents can survive uninstall and are subject to the destination provider’s backup settings.
+## Your images
 
-Before publication verify the release package, runtime behavior and public support contact.
+PixelHem reads the image you choose in the Android file picker. It resizes the image on your device. YellowDramatic receives no images or usage data from the app. No accounts, ads, analytics or tracking.
+
+## Storage and deletion
+
+The app keeps your image and preview in memory. Choose Start over after preview to discard them. Saving creates a new JPG without copying the original EXIF tags. Details visible in the image can remain.
+
+## Your files
+
+The original and saved copies remain under your control after uninstalling. Delete them in your file manager. Your chosen folder or file provider may sync or back up files separately.
+
+## Contact YellowDramatic
+
+For help, email support@yellowdramatic.org. For privacy questions or to request deletion of correspondence, email privacy@yellowdramatic.org.
+
+## Email privacy
+
+If you email us, we use your email address, message and any attachments to respond to your request. Our email service providers process this correspondence. Please do not send personal photos, signatures or credentials.

@@ -1,5 +1,11 @@
-// Adapted from ImageFit. See android/app/src/main/assets/notices/README.md.
+// Modified for PixelHem. See android/app/src/main/assets/notices/README.md.
 package org.yellowdramatic.pixelhem
+
+enum class LimitIssue(val field: Int) {
+    WIDTH(0), HEIGHT(1), AREA(1), MINIMUM(2), MAXIMUM(3), RANGE(2)
+}
+
+class InvalidLimit(val issue: LimitIssue) : IllegalArgumentException(issue.name)
 
 data class FitSpec(val width: Int, val height: Int, val minBytes: Int, val maxBytes: Int) {
     init {
@@ -11,15 +17,14 @@ data class FitSpec(val width: Int, val height: Int, val minBytes: Int, val maxBy
         fun fromInput(width: String, height: String, minKb: String, maxKb: String): FitSpec {
             val w = width.trim().toIntOrNull()
             val h = height.trim().toIntOrNull()
-            require(w != null && h != null && w in 1..4096 && h in 1..4096 &&
-                w.toLong() * h <= 8_000_000L) {
-                "Enter dimensions from 1 to 4096 px, up to 8 megapixels total."
-            }
+            if (w == null || w !in 1..4096) throw InvalidLimit(LimitIssue.WIDTH)
+            if (h == null || h !in 1..4096) throw InvalidLimit(LimitIssue.HEIGHT)
+            if (w.toLong() * h > 8_000_000L) throw InvalidLimit(LimitIssue.AREA)
             val min = if (minKb.isBlank()) 0 else parseBytes(minKb)
-            val max = parseBytes(maxKb)
-            require(min != null && max != null && max > 0 && min <= max) {
-                "Enter a maximum above 0 KB (up to 20,000 KB). The optional minimum cannot exceed it."
-            }
+                ?: throw InvalidLimit(LimitIssue.MINIMUM)
+            val max = parseBytes(maxKb)?.takeIf { it > 0 }
+                ?: throw InvalidLimit(LimitIssue.MAXIMUM)
+            if (min > max) throw InvalidLimit(LimitIssue.RANGE)
             return FitSpec(w, h, min, max)
         }
 

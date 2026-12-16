@@ -32,3 +32,9 @@ Keep platform emoji rendering. Remove the EmojiCompat startup metadata, preservi
 The launcher now uses a violet background and separate crop artwork for standard and themed icons. The in-app header is unchanged. Android 9 and 16 debug builds displayed the rounded-square and circular masks without the legacy white inset. The Android 16 test confirmed the monochrome layer loads. Light and dark tint previews used sample colors. Physical launcher and system palette review remain pending.
 
 Offline debug and release builds, both unit suites and lint passed with five existing warnings per variant. All ten Android 16 device tests passed. The Android 9 launcher regression test passed. Existing signed artifacts predate this change. Rebuild and verify before distribution. No public website changes while the app is private.
+
+## RC3 preparation · 16 December 2026
+
+The Android preview adds an offline policy, installed version and license reader. The limits screen focuses the offending input and exposes its specific error. Save status and errors have accessibility announcements. Both unit suites and 12 offline API 36 device tests passed. Lint reported zero errors and five existing warnings per variant. Verified the minimum-size correction at 180% text and all three license readers. Audible feedback still needs review.
+
+No public website change. Before distribution confirm email retention and deletion practices, review recipients, set an effective date and align the in-app notice, public policy page and store disclosures. Public support and privacy aliases are included. The security reporting channel still needs verification. Production signing, physical acceptance and publication are outside this draft.
