@@ -6,7 +6,7 @@ YellowDramatic · Android draft · 16 December 2026
 ## Approved first-release scope · B
 Help someone submit a photo or signature when a form specifies exact pixels and a file-size range. Keep the existing native Android 9+ Kotlin and Compose implementation. One app module with separate UI and image-processing logic fits this single task. No database or backend.
 
-**Identity** — YellowDramatic/pixelhem and org.yellowdramatic.pixelhem. The original ImageFit checkout retains its separate application ID.
+**Identity** — YellowDramatic/pixelhem and org.yellowdramatic.pixelhem.
 
 ## One screen
 1. Select a local image with the system picker. Cancellation or denied access leaves the user free to retry.

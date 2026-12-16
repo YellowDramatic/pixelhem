@@ -1,4 +1,4 @@
-// Adapted from ImageFit. See android/app/src/main/assets/notices/README.md.
+// Modified for PixelHem. See android/app/src/main/assets/notices/README.md.
 package org.yellowdramatic.pixelhem
 
 import android.content.ContentResolver

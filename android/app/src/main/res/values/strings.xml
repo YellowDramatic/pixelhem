@@ -38,7 +38,7 @@
 <string name="about_version">PixelHem %1$s · YellowDramatic</string>
 <string name="license_title">Open-source licenses</string>
 <string name="project_license">PixelHem · GPL-3.0-or-later</string>
-<string name="component_license">ImageFit and libraries · Apache 2.0</string>
+<string name="component_license">Third-party components · Apache 2.0</string>
 <string name="font_license">DM Sans · SIL OFL 1.1</string>
 <string name="license_error">This license could not be opened.</string>
 <string name="read_error">Cannot read this image. Choose a different local file.</string>
