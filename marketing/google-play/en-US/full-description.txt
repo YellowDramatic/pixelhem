@@ -1,0 +1,13 @@
+PixelHem is free forever and open source. No ads, no tracking and no data collection. Resize photos and signatures offline without an account or permission prompts.
+
+You choose the image in Android’s file picker. PixelHem never asks for access to your entire photo library. Your image stays on your device while you edit it.
+
+Need a 200 × 230 pixel photo under 20 KB? Enter the limits from your form and check the finished JPEG before you save it.
+
+Choose a photo or signature from your device. Set the width and height in pixels, then enter the maximum file size in KB. You can also set a minimum.
+
+Drag to position the image, pinch to zoom or rotate it a quarter turn. PixelHem keeps the crop in the right proportions so your image won’t stretch.
+
+Preview the JPEG and check its dimensions and file size. If no JPEG quality fits the range, PixelHem tells you so you can adjust the limits. Save a new copy and keep your original.
+
+For Android 9 and later. Licensed under GPLv3 or later.

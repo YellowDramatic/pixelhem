@@ -44,3 +44,7 @@ No public website change. Before distribution confirm email retention and deleti
 Post-RC3 source only. Kotlin formatting passed. A clean offline build with strict locks produced debug and unsigned release artifacts. All 58 release runtime artifact coordinates matched RC3. Both variants passed 11 unit tests each and lint found zero errors and five existing warnings each. JaCoCo 0.8.13 measured 40/40 executable lines in Fit.kt and Crop.kt. All 12 device tests passed offline on an API 36 emulator.
 
 No user-facing or website changes. The installed RC3 remains unchanged. Spoken TalkBack validation, email retention, public security reporting and store review remain open.
+
+## Play listing prepared · 17 December 2026
+
+[Store materials](marketing/README.md) include the English listing, launcher icon export, feature graphic and four RC3 screenshots. No public website changes while the product is private. Recheck the product page, policy, store and source links before announcing availability.
