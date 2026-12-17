@@ -22,6 +22,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Check Kotlin formatting
+        working-directory: android
+        run: bash format.sh --check
       - name: Run unit tests and lint, build app and device tests
         working-directory: android
-        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
+        run: ./gradlew --no-daemon testDebugUnitTest testReleaseUnitTest lintDebug lintRelease assembleDebug assembleDebugAndroidTest assembleRelease bundleRelease

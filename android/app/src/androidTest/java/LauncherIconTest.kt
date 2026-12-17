@@ -8,7 +8,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LauncherIconTest {
-    @Test fun launcherProvidesAdaptiveLayers() {
+    @Test
+    fun launcherProvidesAdaptiveLayers() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val icon = context.packageManager.getApplicationIcon(context.applicationInfo)
         assertTrue(icon is AdaptiveIconDrawable)

@@ -2,7 +2,12 @@
 package org.yellowdramatic.pixelhem
 
 enum class LimitIssue(val field: Int) {
-    WIDTH(0), HEIGHT(1), AREA(1), MINIMUM(2), MAXIMUM(3), RANGE(2)
+    WIDTH(0),
+    HEIGHT(1),
+    AREA(1),
+    MINIMUM(2),
+    MAXIMUM(3),
+    RANGE(2),
 }
 
 class InvalidLimit(val issue: LimitIssue) : IllegalArgumentException(issue.name)
@@ -20,10 +25,10 @@ data class FitSpec(val width: Int, val height: Int, val minBytes: Int, val maxBy
             if (w == null || w !in 1..4096) throw InvalidLimit(LimitIssue.WIDTH)
             if (h == null || h !in 1..4096) throw InvalidLimit(LimitIssue.HEIGHT)
             if (w.toLong() * h > 8_000_000L) throw InvalidLimit(LimitIssue.AREA)
-            val min = if (minKb.isBlank()) 0 else parseBytes(minKb)
-                ?: throw InvalidLimit(LimitIssue.MINIMUM)
-            val max = parseBytes(maxKb)?.takeIf { it > 0 }
-                ?: throw InvalidLimit(LimitIssue.MAXIMUM)
+            val min =
+                if (minKb.isBlank()) 0
+                else parseBytes(minKb) ?: throw InvalidLimit(LimitIssue.MINIMUM)
+            val max = parseBytes(maxKb)?.takeIf { it > 0 } ?: throw InvalidLimit(LimitIssue.MAXIMUM)
             if (min > max) throw InvalidLimit(LimitIssue.RANGE)
             return FitSpec(w, h, min, max)
         }
@@ -38,8 +43,10 @@ data class FitSpec(val width: Int, val height: Int, val minBytes: Int, val maxBy
 
 data class QualityMatch(val quality: Int, val bytes: Int)
 
-/** Highest encoder quality whose measured byte count satisfies both inclusive bounds.
- * Do not assume JPEG size is monotone in the encoder's quality parameter. */
+/**
+ * Highest encoder quality whose measured byte count satisfies both inclusive bounds. Do not assume
+ * JPEG size is monotone in the encoder's quality parameter.
+ */
 fun findQuality(spec: FitSpec, measure: (Int) -> Int): QualityMatch? {
     for (quality in 100 downTo 0) {
         val bytes = measure(quality)

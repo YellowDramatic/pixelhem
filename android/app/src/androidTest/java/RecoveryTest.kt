@@ -4,9 +4,9 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
-import java.io.File
 
 class RecoveryTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -20,15 +20,19 @@ class RecoveryTest {
         assertFalse("Operation timed out", busy)
     }
 
-    @Test fun unavailableProviderDoesNotAdvanceToEditor() {
+    @Test
+    fun unavailableProviderDoesNotAdvanceToEditor() {
         val session = Session()
-        session.perform { load(resolver, Uri.parse("content://org.yellowdramatic.pixelhem.unavailable/sample")) }
+        session.perform {
+            load(resolver, Uri.parse("content://org.yellowdramatic.pixelhem.unavailable/sample"))
+        }
         assertEquals(R.string.read_error, session.message)
         assertEquals(Step.Home, session.step)
         assertNull(session.photo)
     }
 
-    @Test fun failedSecondSaveClearsConfirmationAndAllowsRetry() {
+    @Test
+    fun failedSecondSaveClearsConfirmationAndAllowsRetry() {
         val session = Session()
         val file = File.createTempFile("export", ".jpg", context.cacheDir)
         try {
@@ -48,6 +52,8 @@ class RecoveryTest {
             assertEquals(0, session.message)
             assertTrue(session.saved)
             assertArrayEquals(bytes, file.readBytes())
-        } finally { file.delete() }
+        } finally {
+            file.delete()
+        }
     }
 }
