@@ -11,7 +11,8 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class JpegDeviceTest {
-    @Test fun exportsAnActualJpegAtExactDimensionsWithinTheBounds() {
+    @Test
+    fun exportsAnActualJpegAtExactDimensionsWithinTheBounds() {
         val source = Bitmap.createBitmap(160, 80, Bitmap.Config.ARGB_8888)
         // A solid color can compress below the minimum at every quality on API 28.
         // Use a repeatable gradient that exercises both JPEG size bounds.
@@ -25,12 +26,17 @@ class JpegDeviceTest {
             assertTrue(result.bytes.size in 1000..10000)
             assertEquals(0xFF, result.bytes[0].toInt() and 0xFF)
             assertEquals(0xD8, result.bytes[1].toInt() and 0xFF)
-            val decoded = checkNotNull(BitmapFactory.decodeByteArray(result.bytes, 0, result.bytes.size))
+            val decoded =
+                checkNotNull(BitmapFactory.decodeByteArray(result.bytes, 0, result.bytes.size))
             try {
                 assertEquals(200, decoded.width)
                 assertEquals(230, decoded.height)
-            } finally { decoded.recycle() }
+            } finally {
+                decoded.recycle()
+            }
             assertNull(encodeBitmap(source, FitSpec(200, 230, 0, 1)))
-        } finally { source.recycle() }
+        } finally {
+            source.recycle()
+        }
     }
 }

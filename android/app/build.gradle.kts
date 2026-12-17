@@ -35,3 +35,12 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
 }
+
+// Lock app and test dependencies without pinning host-specific SDK tooling.
+dependencyLocking { lockMode.set(LockMode.STRICT) }
+
+configurations.configureEach {
+    if (name.endsWith("CompileClasspath") || name.endsWith("RuntimeClasspath")) {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}

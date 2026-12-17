@@ -38,3 +38,9 @@ Offline debug and release builds, both unit suites and lint passed with five exi
 The Android preview adds an offline policy, installed version and license reader. The limits screen focuses the offending input and exposes its specific error. Save status and errors have accessibility announcements. Both unit suites and 12 offline API 36 device tests passed. Lint reported zero errors and five existing warnings per variant. Verified the minimum-size correction at 180% text and all three license readers. Audible feedback still needs review.
 
 No public website change. Before distribution confirm email retention and deletion practices, review recipients, set an effective date and align the in-app notice, public policy page and store disclosures. Public support and privacy aliases are included. The security reporting channel still needs verification. Production signing, physical acceptance and publication are outside this draft.
+
+## Android engineering review · 17 December 2026
+
+Post-RC3 source only. Kotlin formatting passed. A clean offline build with strict locks produced debug and unsigned release artifacts. All 58 release runtime artifact coordinates matched RC3. Both variants passed 11 unit tests each and lint found zero errors and five existing warnings each. JaCoCo 0.8.13 measured 40/40 executable lines in Fit.kt and Crop.kt. All 12 device tests passed offline on an API 36 emulator.
+
+No user-facing or website changes. The installed RC3 remains unchanged. Spoken TalkBack validation, email retention, public security reporting and store review remain open.

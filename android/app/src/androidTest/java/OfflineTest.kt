@@ -6,17 +6,26 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class OfflineTest {
-    @Test fun noAutomaticEmojiFontRequest() {
+    @Test
+    fun noAutomaticEmojiFontRequest() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val provider = context.packageManager.resolveContentProvider(
-            context.packageName + ".androidx-startup", PackageManager.GET_META_DATA
+        val provider =
+            context.packageManager.resolveContentProvider(
+                context.packageName + ".androidx-startup",
+                PackageManager.GET_META_DATA,
+            )
+        assertEquals(
+            false,
+            provider?.metaData?.containsKey("androidx.emoji2.text.EmojiCompatInitializer") == true,
         )
-        assertEquals(false, provider?.metaData?.containsKey("androidx.emoji2.text.EmojiCompatInitializer") == true)
     }
 
-    @Test fun noInternetPermission() {
+    @Test
+    fun noInternetPermission() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals(PackageManager.PERMISSION_DENIED,
-            context.checkSelfPermission(android.Manifest.permission.INTERNET))
+        assertEquals(
+            PackageManager.PERMISSION_DENIED,
+            context.checkSelfPermission(android.Manifest.permission.INTERNET),
+        )
     }
 }

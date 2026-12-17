@@ -6,4 +6,4 @@ Include the affected version, platform, impact and steps to reproduce with synth
 
 ## Supported versions
 
-There are no published versions yet.
+There are no published versions yet. The Android 0.1.0 preview requires Android 9 or later. Include the candidate number when reporting a preview issue.

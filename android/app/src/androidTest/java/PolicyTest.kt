@@ -12,7 +12,8 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class PolicyTest {
-    @Test fun offlineNoticesAndContactDetails() {
+    @Test
+    fun offlineNoticesAndContactDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val contacts = context.getString(R.string.policy_contact)
         for (alias in listOf("support", "privacy")) {
@@ -23,12 +24,15 @@ class PolicyTest {
         }
     }
 
-    @Test fun minimumErrorAndSaveExposeAccessibleFeedback() {
+    @Test
+    fun minimumErrorAndSaveExposeAccessibleFeedback() {
         val inst = InstrumentationRegistry.getInstrumentation()
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             fun expect(label: String, predicate: (AccessibilityNodeInfo) -> Boolean) {
-                fun find(node: AccessibilityNodeInfo?): Boolean = node != null &&
-                    (predicate(node) || (0 until node.childCount).any { find(node.getChild(it)) })
+                fun find(node: AccessibilityNodeInfo?): Boolean =
+                    node != null &&
+                        (predicate(node) ||
+                            (0 until node.childCount).any { find(node.getChild(it)) })
                 val ui = inst.uiAutomation
                 val deadline = SystemClock.uptimeMillis() + 5000
                 do {
@@ -61,7 +65,8 @@ class PolicyTest {
             scenario.onActivity { ViewModelProvider(it)[Session::class.java].saved = true }
             val saved = inst.targetContext.getString(R.string.saved)
             expect("Saved announcement") {
-                it.text?.toString() == saved && it.liveRegion == View.ACCESSIBILITY_LIVE_REGION_POLITE
+                it.text?.toString() == saved &&
+                    it.liveRegion == View.ACCESSIBILITY_LIVE_REGION_POLITE
             }
         }
     }
