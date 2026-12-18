@@ -1,9 +1,11 @@
-# Reporting a vulnerability
+# Report a security issue
 
-During private development report issues directly to the project owner. A public reporting channel is pending verification. Avoid posting sensitive details in a public issue.
+Email [support@yellowdramatic.org](mailto:support@yellowdramatic.org) with the subject **PixelHem security report**. Keep vulnerability details out of public issues and pull requests.
 
-Include the affected version, platform, impact and steps to reproduce with synthetic data. Omit credentials and personal information.
+Include the app version, installation source, Android version, potential impact and the smallest steps that reproduce the issue with synthetic data. Please omit private photos, signatures, credentials and personal details. If more information is needed, we can arrange a follow-up.
 
-## Supported versions
+[How we handle email](https://yellowdramatic.org/apps/pixelhem/privacy/)
 
-There are no published versions yet. The Android 0.1.0 preview requires Android 9 or later. Include the candidate number when reporting a preview issue.
+## Versions
+
+Please identify the affected Android build, including whether you installed it through a test track. Check [releases](https://github.com/YellowDramatic/pixelhem/releases) for published updates.

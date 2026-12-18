@@ -48,3 +48,9 @@ No user-facing or website changes. The installed RC3 remains unchanged. Spoken T
 ## Play listing prepared · 17 December 2026
 
 [Store materials](marketing/README.md) include the English listing, launcher icon export, feature graphic and four RC3 screenshots. No public website changes while the product is private. Recheck the product page, policy, store and source links before announcing availability.
+
+## Android 0.1.0 publication preparation
+
+The source and [privacy policy](https://yellowdramatic.org/apps/pixelhem/privacy/) are public. Closed testing is underway. The README, changelog and installation guide are prepared for launch. The support inbox accepts private reports. This documentation change does not publish an app or change its behavior.
+
+Before announcing availability, verify the final tagged source, signed APK, release checksums and public Play installation. Recheck the homepage, catalog, product page, privacy policy and download links against the release. Keep publication and announcements separate.
